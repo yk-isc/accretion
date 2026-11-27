@@ -19,6 +19,22 @@
              <span class="app-iconlabel">EPI</span>
         </button>
 
+        <section id="planet-panel" class="panel info is-hidden" data-label="planet">
+            <button id="planet-close" class="close" type="button">X</button>
+            <h2 id="planet-name"></h2>
+            <p id="planet-civ"></p>
+            <button id="planet-enter" class="button" type="button">ENTER</button>
+        </section>
+
+        <!--inside of planet-->
+        <section id="planet-view" class="is-hidden">
+            <header class="view-bar">
+                <span id="view-name"></span>
+                <button id="planet-exit" class="button" type="button">EXIT</button>
+            </header>
+            <div id="civilization"></div>
+        </section>
+
         <div id="terminal-win" class="window is-hidden" role="dialog">
             <div class="hud">
                 <header id="titlebar" class="titlebar">
@@ -41,6 +57,7 @@
             <textarea name="" id="textbox" maxlength="1"></textarea>
         </div>
     </main>
-    <script src="game.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/universe.js"></script>
 </body>
 </html>
