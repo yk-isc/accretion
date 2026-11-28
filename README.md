@@ -7,3 +7,5 @@ references and tutorials:
 
 # Disclaimer
 This website was made a little faster than it would been as I have tried a project like this in the past, but I could not finish it due to lack of skill. I took snippets from that project.
+
+Remember to replace button later

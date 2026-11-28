@@ -13,7 +13,7 @@
 
     --bg: var(--darkest);
     --bg-2: var(--dark);
-    --bg-3: #bf9684;
+    --bg-3: #454B87;
     --text: var(--lightest);
     --line: var(--light);
 
@@ -505,7 +505,6 @@ textarea {
     border-image: url('assets/ui/bar-progress.png') 4 fill / 8px stretch;
     image-rendering: pixelated;
     transition: width 0.9s steps(12, end);
-    filter: grayscale(0.6) brightness(0.8);
 }
 
 .result-row.is-winner .bar-fill {
