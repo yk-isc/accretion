@@ -26,7 +26,7 @@ function buildWorld() {
         const effect = entry.choice.options[entry.winner].effect;
         if (!effect) continue;
         if (effect.star) stars.push(effect.star);
-        if (effect.planet) planets.push(effect.planet);
+        if (effect.planet) planets.push(Object.assign({}, effect.planet));
     }
 }
 

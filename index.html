@@ -21,13 +21,13 @@
 
         <section id="planet-panel" class="info is-hidden">
             <div class="hud">
-                <header class="titlebar">
-                    <span id="planet-name" class="badge"></span>
+                <header class="planet-header">
+                    <span id="planet-name"></span>
                 </header>
                 <section class="panel" data-label="civilization">
                     <p id="planet-civ"></p>
                 </section>
-                <button id="planet-enter" class="button" type="button">ENTER</button>
+                <button id="planet-enter" class="go" type="button"></button>
             </div>
             <button id="planet-close" class="close" type="button">X</button>
         </section>
@@ -43,11 +43,6 @@
 
         <div id="terminal-win" class="window is-hidden" role="dialog">
             <div class="hud">
-                <header id="titlebar" class="titlebar">
-                    <span class="badge">EPI</span>
-                    <!--<img class="badge" src="assets/epi-badge.png">-->
-                </header>
-
                 <section class="panel panel-main" data-label="terminal">
                     <div id="terminal"></div>
                 </section>
@@ -66,5 +61,6 @@
     </main>
     <script src="js/game.js"></script>
     <script src="js/universe.js"></script>
+    <script src="js/ui.js"></script>
 </body>
 </html>

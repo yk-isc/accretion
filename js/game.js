@@ -168,7 +168,6 @@ function getResults(dayKey) {
 const win = document.getElementById('terminal-win');
 const app = document.getElementById('epi-app');
 const close = document.getElementById('close-btn');
-const titlebar = document.getElementById('titlebar');
 const out = document.getElementById('terminal');
 const command = document.getElementById('command');
 const typed = document.getElementById('typed');
@@ -231,13 +230,18 @@ function renderResultsPanel(choice, results) {
     choice.options.forEach((option, i) => {
         const row = el('div', 'result-row' + (i === results.winner ? ' is-winner' : ''));
         const top = el('div', 'result-top');
-        top.append(el('span', null, (i + 1) + '. ' + option.label), el('span', null, results.percents[i] + '%'));
         const bar = el('div', 'bar');
         const fill = el('div', 'bar-fill');
-        bar.appendChild(fill);
+        const knob = el('div', 'bar-knob');
+
+        top.append(el('span', null, (i + 1) + '. ' + option.label), el('span', null, results.percents[i] + '%'));
+        bar.append(fill, knob)
         row.append(top, bar);
         box.appendChild(row);
-        requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = results.percents[i] + '%'; }));
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            fill.style.width = results.percents[i] + '%';
+            knob.style.left = results.percents[i] + '%';
+        }));
     });
     out.appendChild(box);
     scrollDown();
@@ -371,20 +375,20 @@ function closeTerminal() {
 app.addEventListener('click', openTerminal);
 close.addEventListener('click', closeTerminal);
 
-//drag titlebar
+//drag window
 let drag = null;
 
-titlebar.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
+win.addEventListener('pointerdown', e => {
+    if (e.target.closest('.panel, button, textarea')) return;
     const r = win.getBoundingClientRect();
     win.style.transform = 'none';
     win.style.left = r.left + 'px';
     win.style.top = r.top + 'px';
-    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
-    titlebar.setPointerCapture(e.pointerId);
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top};
+    win.setPointerCapture(e.pointerId);
 });
 
-titlebar.addEventListener('pointermove', e => {
+win.addEventListener('pointermove', e => {
     if (!drag) return;
     const maxX = Math.max(0, window.innerWidth - win.offsetWidth);
     const maxY = Math.max(0, window.innerHeight - win.offsetHeight);
@@ -396,5 +400,5 @@ const endDrag = () => {
     drag = null;
 };
 
-titlebar.addEventListener('pointerup', endDrag);
-titlebar.addEventListener('pointercancel', endDrag);
+win.addEventListener('pointerup', endDrag);
+win.addEventListener('pointercancel', endDrag);
