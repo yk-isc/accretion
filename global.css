@@ -3,6 +3,7 @@
     --darkest: #0d2b45;
     --dark: #203c56;
     --light: #8d697a;
+    --lighter: #d08159;
     --lightest: #ffaa5e;
     --white: #fff;
 
@@ -10,6 +11,7 @@
 
     --bg: var(--darkest);
     --bg-2: var(--dark);
+    --bg-3: #bf9684;
     --text: var(--lightest);
     --line: var(--light);
 
@@ -40,7 +42,7 @@
 
 @font-face {
     font-family: 'Tiny5';
-    src: url("assets/fonts/Tiny5Code-CRT.woff2")
+    src: url("assets/fonts/Tiny5Code-Regular.woff2")
 }
 
 * {
@@ -131,32 +133,35 @@ p {
     border-radius: 50%;
 }
 
-.panel.info {
+.info {
     position: fixed;
-    right: 24px;
-    bottom: 24px;
-    width: min(340px,90vw);
-    padding: var(--pad);
-    background: var(--bg-2);
+    right: 28px;
+    bottom: 28px;
+    width: min(380px, 90vw);
     z-index: 5;
 }
 
-.info .close {
-    position: absolute;
-    top: 8px;
-    right: 8px;
+.info .hud {
+    height: auto;
+    gap: 26px;
 }
 
-.info h2 {
-    margin: 0 0 6px 0;
-    padding-right: 40px;
-    font-size: var(--large);
-    font-weight: normal;
-    color: var(--text);
+.info .titlebar {
+    cursor: default;
+    touch-action: auto;
+}
+
+.info .panel {
+    padding: 24px var(--pad) var(--pad);
+    color: var(--darkest);
 }
 
 .info p {
-    margin: 0 0 var(--gap) 0;
+    margin: 0;
+}
+
+.info .button {
+    align-self: flex-end;
 }
 
 .button {
@@ -221,16 +226,11 @@ p {
     cursor: pointer;
 }
 
-/*delete later*/
-.app-iconart {
-    width: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-2);
-    border: 4px solid var(--line);
-    font-size: var(--large);
-    box-shadow: 6px 6px 0 var(--bg-2);
+img.app-iconart {
+    height: 64px;
+    border: 0;
+    background: none;
+    box-shadow: none;
 }
 
 .app-icon:hover .app-iconart,
@@ -265,9 +265,12 @@ p {
     display: flex;
     flex-direction: column;
     gap: 26px;
-    padding: 22px 22px 22px;
+    padding: 14px;
     background: var(--bg);
-    border: var(--line-w) solid var(--frame);
+    border-style: solid;
+    border-width: 15px 12px 12px 15px;
+    border-image: url("assets/ui/nine-path.png") 5 4 4 5 fill / 15px 12px 12px 15px stretch;
+    image-rendering: pixelated;
 }
 
 /*titlebar*/
@@ -275,11 +278,14 @@ p {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 12px;
+    padding: 4px 12px;
     cursor: grab;
     user-select: none;
     touch-action: none; /*touchscreens can drag window w/ this*/
-    border: var(--line-w) solid var(--frame);
+    border-style: solid;
+    border-width: 10px 8px 8px 10px;
+    border-image: url("assets/ui/nine-path.png") 5 4 4 5 fill / 10px 8px 8px 10px stretch;
+    image-rendering: pixelated;
 }
 
 .titlebar:active {
@@ -287,42 +293,50 @@ p {
 }
 
 .badge {
-    color: var(--light);
+    color: var(--darkest);
     font-size: var(--large);
-    letter-spacing: 4px;
 }
 
 .close {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     padding: 0;
-    background: var(--bg);
-    color: var(--glow);
-    border: var(--line-w) solid var(--lightest);
-    font-family: var(--font-main);
-    font-size: var(--base);
-    line-height: 1;
+    background: url('assets/ui/close-btn.png') center / 100% 100% no-repeat;
+    border: 0;
+    font-size: 0;
+    image-rendering: pixelated;
     cursor: pointer;
 }
 
-.close:hover,
+.window > .close,
+.info > .close {
+    position: absolute;
+    top: -22px;
+    right: -22px;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+}
+
+.close:active {
+    background-image: url('assets/ui/close-btn-active.png');
+}
+
 .close:focus-visible {
-    background: var(--glow);
-    color: var(--bg);
-    outline: none;
-    border: 0;
+    outline: 2px solid var(--glow);
+    outline-offset: 2px;
 }
 
 .panel {
-    --color: var(--glow); /*each panel picks own color*/
+    --color: var(--darkest); /*each panel picks own color*/
     position: relative;
     min-height: 0;
-    background: var(--bg-2);
+    background: var(--lighter);
     border: var(--line-w) solid var(--color);
 }
 
 .panel-input {
-    --color: var(--frame);
+    --color: var(--darkest);
 }
 
 .panel::before {
@@ -331,10 +345,10 @@ p {
     top: -17px;
     left: 18px;
     padding: 0 8px;
-    background: var(--bg);
+    background: var(--bg-3);
     border-left: var(--line-w) solid var(--color);
     border-right: var(--line-w) solid var(--color);
-    color: var(--text);
+    color: var(--darkest);
     font-size: var(--small);
     line-height: 1;
 }
@@ -353,8 +367,9 @@ p {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: var(--pad);
-    color: var(--glow);
+    padding: 24px var(--pad) var(--pad);
+    background: var(--lighter);
+    color: var(--darkest);
 }
 
 #terminal::-webkit-scrollbar {
@@ -362,11 +377,11 @@ p {
 }
 
 #terminal::-webkit-scrollbar-track {
-    background: var(--bg-2);
+    background: var(--bg-3);
 }
 
 #terminal::-webkit-scrollbar-thumb {
-    background: var(--frame);
+    background: var(--darkest);
 }
 
 .typing-area {
@@ -375,15 +390,14 @@ p {
     align-items: center;
     margin: 10px;
     padding: 0 var(--pad);
-    background: var(--bg);
-    color: var(--glow);
+    background: var(--lighter);
+    color: var(--darkest);
     font-size: var(--large);
     cursor: text;
 }
 
 .typing-area:has(#command:not(.is-hidden)) { /*lit up when typing is available*/
-    background: var(--bg);
-    border-bottom: 6px solid var(--glow);
+    background: var(--lighter);
 }
 
 .prompt {
@@ -392,7 +406,15 @@ p {
 
 textarea {
     position: absolute;
-    left: -1000px;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    resize: none;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .cursor {
@@ -423,6 +445,7 @@ textarea {
     margin: 6px 0 12px 0;
     padding: var(--pad);
     background: var(--bg);
+    color: var(--glow);
 }
 
 .box-question {
@@ -474,8 +497,5 @@ textarea {
     }
     .panel-input {
         height: 110px;
-    }
-    .side-btn {
-        display: none;
     }
 }

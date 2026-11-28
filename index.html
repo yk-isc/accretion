@@ -15,15 +15,21 @@
 
         <button id="epi-app" class="app-icon" type="button">
             <!-- placeholder, replace the spans with the img png later-->
-             <span class="app-iconart">%</span>
+             <img class="app-iconart" src="assets/epi-icon.png" alt="">
              <span class="app-iconlabel">EPI</span>
         </button>
 
-        <section id="planet-panel" class="panel info is-hidden" data-label="planet">
+        <section id="planet-panel" class="info is-hidden">
+            <div class="hud">
+                <header class="titlebar">
+                    <span id="planet-name" class="badge"></span>
+                </header>
+                <section class="panel" data-label="civilization">
+                    <p id="planet-civ"></p>
+                </section>
+                <button id="planet-enter" class="button" type="button">ENTER</button>
+            </div>
             <button id="planet-close" class="close" type="button">X</button>
-            <h2 id="planet-name"></h2>
-            <p id="planet-civ"></p>
-            <button id="planet-enter" class="button" type="button">ENTER</button>
         </section>
 
         <!--inside of planet-->
@@ -39,7 +45,7 @@
             <div class="hud">
                 <header id="titlebar" class="titlebar">
                     <span class="badge">EPI</span>
-                    <button id="close-btn" class="close" type="button">X</button>
+                    <!--<img class="badge" src="assets/epi-badge.png">-->
                 </header>
 
                 <section class="panel panel-main" data-label="terminal">
@@ -54,6 +60,7 @@
                     </div>
                 </section>
             </div>
+            <button id="close-btn" class="close" type="button">X</button>
             <textarea name="" id="textbox" maxlength="1"></textarea>
         </div>
     </main>
