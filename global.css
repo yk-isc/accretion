@@ -226,7 +226,7 @@ p {
     padding: 6px;
     border: 0;
     background: transparent;
-    color: var(--text);
+    color: var(--bright);
     font-family: var(--font-main);
     font-size: var(--base);
     cursor: pointer;
@@ -621,6 +621,16 @@ img.app-iconart {
 
 .vote-btn:active {
     border-image-source: url("assets/ui/button-press.png");
+}
+
+.is-animated {
+    background-repeat: no-repeat;
+    animation: sprite-loop 3s steps(25) infinite;
+}
+
+@keyframes sprite-loop {
+    from {background-position-x: 0; }
+    to {background-position-x: var(--end);}
 }
 
 /*responsiveness*/

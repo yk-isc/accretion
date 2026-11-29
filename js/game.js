@@ -1,7 +1,7 @@
 'use strict';
 
 const config = {
-    launchDate: '2026-11-27',
+    launchDate: '2026-11-29',
     timeZone: 'America/New_York',
     typeSpeedMs: 22,
     linePauseMs: 320,
@@ -10,8 +10,8 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 1, // each day pretends its next day real time
-    fakeCrowd: true // adds pretend votes for testing
+    dayOffset: 3, // each day pretends its next day real time
+    fakeCrowd: false // adds pretend votes for testing
 }
 
 //if making a chain requiring one choice, use requires: {'id': 'choice number'}
@@ -23,16 +23,16 @@ const choices = [
         id: 'first-star',
         question: 'Which star will be planted first?',
         options: [
-            { label: 'A yellow star', recap: 'A steady yellow star was planted.', effect: { star: { id: 'main', name: 'Helios-I', x: 1500, y: 1000, color: '#ffaa5e'}}},
-            { label: 'A blue star', recap: 'A strange blue star was planted.', effect: { star: { id: 'main', name: 'Alberion', x: 1500, y: 1000, color: '#6fa8dc'}}}, // make it so that this one turns into a monster
+            { label: 'A yellow star', recap: 'A steady yellow star was planted.', effect: { star: { id: 'main', name: 'Helios-I', x: 1500, y: 1000, sprite: 'helios-I'}}},
+            { label: 'A blue star', recap: 'A strange blue star was planted.', effect: { star: { id: 'main', name: 'Alberion', x: 1500, y: 1000, sprite: 'alberion'}}}, // make it so that this one turns into a monster
         ]
     },
     {
         id: 'first-world',
         question: 'Give your star its first world:',
         options: [
-            { label: 'A world of oceans', recap: 'A world of oceans orbits the star.', effect: {planet: {id:'home', star:'main', name:'Maelstrom', orbit: 130, color: '#0b3cc3', civ: 'Filled with sirens who live for the currents.'}}},
-            { label: 'A world of grass', recap: 'A suitable terrestrial world orbits the star.', effect: {planet: {id:'home', star:'main', name:'Erin', orbit: 130, color: '#7bb661', civ: 'Filled with farmers who love nature.'}}}
+            { label: 'A world of oceans', recap: 'A world of oceans orbits the star.', effect: {planet: {id:'home', star:'main', name:'Maelstrom', orbit: 240, sprite: 'maelstrom', civ: 'Filled with sirens who live for the currents.'}}},
+            { label: 'A world of grass', recap: 'A suitable terrestrial world orbits the star.', effect: {planet: {id:'home', star:'main', name:'Erin', orbit: 240, sprite: 'erin', civ: 'Filled with farmers who love nature.'}}}
         ]
     },
     {

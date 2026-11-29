@@ -1,10 +1,32 @@
 'use strict';
 
 const universe = {width: 3000, height: 2000};
+const size = { star: 384, planet: 96};
 
 const space = document.getElementById('space');
 const hint = document.getElementById('hint');
 const planetPanel = document.getElementById('planet-panel');
+
+const spriteFolder = {star: 'assets/stars/', planet: 'assets/planets/'};
+const spriteFrames = 25;
+
+function makeSprite(className, thing, pixels) {
+    const node = el('div', className);
+    node.style.width = pixels + 'px';
+    node.style.height = pixels + 'px';
+
+    if (!thing.sprite) {
+        node.style.background = thing.color
+        return node;
+    }
+
+    node.style.backgroundImage = 'url(' + spriteFolder[className] + thing.sprite + '.png)';
+    node.style.backgroundSize = (spriteFrames * pixels) + 'px ' + pixels + 'px';
+    node.style.setProperty('--end', (-spriteFrames * pixels) + 'px');
+    node.style.animationDelay = '-' + (Math.random() * 3).toFixed(2) + 's';
+    node.classList.add('is-animated');
+    return node;
+}
 
 const worldEl = el('div', 'world');
 worldEl.id = 'world';
@@ -36,8 +58,9 @@ function drawUniverse() {
     hint.classList.toggle('is-hidden', stars.length > 0);
 
     for (const star of stars) {
-        const node = el('div', 'star');
-        node.style.cssText = 'width:64px;height:64px;left:' + (star.x - 32) + 'px;top:' + (star.y - 32) + 'px;background:' + star.color;
+        const node = makeSprite('star', star, size.star);
+        node.style.left = (star.x - size.star / 2) + 'px';
+        node.style.top = (star.y - size.star / 2) + 'px';
         worldEl.appendChild(node);
     }
 
@@ -46,12 +69,11 @@ function drawUniverse() {
         if (!star) continue;
 
         const ring = el('div', 'orbit');
-        const size = planet.orbit * 2;
-        ring.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (star.x - planet.orbit) + 'px;top:' + (star.y - planet.orbit) + 'px';
+        const ringSize = planet.orbit * 2;
+        ring.style.cssText = 'width:' + ringSize + 'px;height:' + ringSize + 'px;left:' + (star.x - planet.orbit) + 'px;top:' + (star.y - planet.orbit) + 'px';
         worldEl.appendChild(ring);
 
-        const node = el('div', 'planet');
-        node.style.cssText = 'width:32px;height:32px;background:' + planet.color;
+        const node = makeSprite('planet', planet, size.planet);
         node.addEventListener('click', () => { if (!moved) openPlanet(planet); });
         worldEl.appendChild(node);
         planet.node = node;
@@ -65,8 +87,8 @@ function orbitLoop(time) {
         if (!planet.node) continue;
         const angle = time / 20000 + planet.orbit;
 
-        planet.node.style.left = (planet.star.x + Math.cos(angle) * planet.orbit - 16) + 'px';
-        planet.node.style.top = (planet.star.y + Math.sin(angle) * planet.orbit - 16) + 'px';
+        planet.node.style.left = (planet.star.x + Math.cos(angle) * planet.orbit - size.planet / 2) + 'px';
+        planet.node.style.top = (planet.star.y + Math.sin(angle) * planet.orbit - size.planet / 2) + 'px';
     }
     requestAnimationFrame(orbitLoop);
 }
