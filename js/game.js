@@ -10,7 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 2, // each day pretends its next day real time
+    dayOffset: 1, // each day pretends its next day real time
     fakeCrowd: true // adds pretend votes for testing
 }
 
@@ -59,7 +59,7 @@ const text = {
     ],
     recapHeader: 'Recent decisions:',
     todayHeader: "Today's decision:",
-    prompt: 'Enter 1 or 2.',
+    prompt: 'Press VOTE next to what you want.',
     alreadyVoted: 'Your vote has already been recorded.',
     submitted: 'Vote submitted: ',
     yesterdayHeader: "Yesterday's decision:",
@@ -167,11 +167,9 @@ function getResults(dayKey) {
 
 const win = document.getElementById('terminal-win');
 const app = document.getElementById('epi-app');
-const close = document.getElementById('close-btn');
 const out = document.getElementById('terminal');
-const command = document.getElementById('command');
-const typed = document.getElementById('typed');
-const textbox = document.getElementById('textbox');
+const power = document.getElementById('power-btn')
+const dayEl = document.getElementById('day-num')
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -216,9 +214,13 @@ function renderVotePanel(choice) {
     const box = el('div', 'box');
     box.appendChild(el('p', 'box-question', choice.question));
     currentOptions = choice.options.map((option, i) => {
-        const line = el('p', 'box-option', (i + 1) + '. ' + option.label);
-        box.appendChild(line);
-        return line;
+        const row = el('div', 'box-option is-locked');
+        const button = el('button', 'vote-btn', 'VOTE');
+        button.type = 'button';
+        button.addEventListener('click', () => { if (acceptingInput) submitVote(i + 1);});
+        row.append(el('span', null, (i + 1) + '. ' + option.label), button);
+        box.appendChild(row);
+        return row;
     });
     out.appendChild(box);
     scrollDown();
@@ -281,6 +283,7 @@ async function showYesterday() {
 
 async function runSession() {
     const today = todayKey();
+    dayEl.textContent = 'Day: ' + dayNumber(today);
     past = getPast(dayNumber(today));
     currentChoice = pickChoice(past);
 
@@ -307,24 +310,18 @@ async function runSession() {
 
 function enableInput() {
     acceptingInput = true;
-    textbox.value = '';
-    typed.textContent = '';
-    command.classList.remove('is-hidden');
-    focusInput();
+    currentOptions.forEach(row => row.classList.remove('is-locked'));
     scrollDown();
 }
 
 function disableInput() {
     acceptingInput = false;
-    command.classList.add('is-hidden');
-    textbox.value = '';
-    typed.textContent = '';
+    currentOptions.forEach(row => row.classList.add('is-locked'));
 }
 
 async function submitVote(pick) {
     const today = todayKey();
     disableInput();
-    printLine('> ' + pick);
 
     //remember vote
     save.votes[today] = pick;
@@ -340,27 +337,9 @@ async function submitVote(pick) {
     await say(text.returnLater);
 }
 
-function focusInput() { textbox.focus({ preventScroll: true}); }
-
-textbox.addEventListener('input', () => {
-    textbox.value = textbox.value.replace(/[^12]/g, '').slice(0, 1); //only 1 or 2 allowed
-    typed.textContent = textbox.value;
-});
-
-textbox.addEventListener('keydown', e => {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    if (!acceptingInput) return;
-    const v = textbox.value;
-    if (v === '1' || v === '2') submitVote(Number(v));
-});
-
-win.addEventListener('click', () => { if (acceptingInput) focusInput(); });
-
 //open, close, and drag window
 function openTerminal() {
     win.classList.remove('is-hidden');
-    if (acceptingInput) focusInput();
     if (!sessionStarted) { // epi only talks first time its opened
         sessionStarted = true;
         runSession();
@@ -373,7 +352,7 @@ function closeTerminal() {
 }
 
 app.addEventListener('click', openTerminal);
-close.addEventListener('click', closeTerminal);
+power.addEventListener('click', closeTerminal);
 
 //drag window
 let drag = null;

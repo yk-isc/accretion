@@ -256,8 +256,8 @@ img.app-iconart {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(640px, 94vw);
-    height: min(720px, 94vh);
+    width: min(1040px, 96vw);
+    height: min(700px, 94vh);
     z-index: 10;
     cursor: grab;
     user-select: none;
@@ -269,6 +269,15 @@ img.app-iconart {
 
 .window img {
     pointer-events: none;
+}
+
+.window > .hud {
+    padding: 0;
+    gap: 0;
+    background: var(--bg);
+    background-clip: padding-box;
+    border-width: 92px 36px 92px 36px;
+    border-image: url('assets/ui/terminal-frame.png') 23 9 23 9 / 92px 36px 92px 36px stretch;
 }
 
 .hud {
@@ -345,24 +354,31 @@ img.app-iconart {
 .panel::before {
     content: attr(data-label);
     position: absolute;
-    top: -16px;
-    left: 10px;
-    padding: 0 8px;
-    background: var(--bg-3);
-    border-left: var(--line-w) solid var(--ink);
-    border-right: var(--line-w) solid var(--ink);
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 6px 2px;
+    border-style: solid;
+    border-width: 16px 14px 0 14px;
+    border-image: url("assets/ui/tab.png") 8 7 0 7 fill / 16px 14px 0 14px stretch;
+    image-rendering: pixelated;
     color: var(--ink);
     font-size: var(--small);
     line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.panel:hover::before {
+    border-image-source: url("assets/ui/tab-hover.png")
+}
+
+.panel:not([data-label])::before {
+    display: none;
 }
 
 .panel-main {
     flex: 1;
-    display: flex;
-}
-
-.panel-input {
-    height: 150px;
     display: flex;
 }
 
@@ -404,49 +420,6 @@ img.app-iconart {
 .scroll-knob:active {
     cursor: grabbing;
 }
-
-.typing-area {
-    color: var(--bright);
-    flex: 1;
-    display: flex;
-    align-items: center;
-    padding: 0 var(--pad);
-    font-size: var(--large);
-    cursor: text;
-}
-
-.prompt {
-    margin-right: 8px;
-}
-
-textarea {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    border: 0;
-    resize: none;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.cursor {
-    display: inline-block;
-    width: var(--cursor-w);
-    height: 1em;
-    vertical-align: text-bottom;
-    background: currentColor;
-    animation: blinker 1s steps(1, end) infinite;
-}
-
-@keyframes blinker {
-    50% {
-        opacity: 0;
-    }
-}
-
 .epi-line {
     padding-left: 3ch;
     text-indent: -3ch;
@@ -472,7 +445,17 @@ textarea {
 }
 
 .box-option {
-    padding: 0 8px;
+    margin: 0 0 12px;
+    padding: 2px 6px;
+    border-style: solid;
+    border-width: 8px;
+    border-image: url('assets/ui/dark-bg.png') 4 fill / 8px stretch;
+    image-rendering: pixelated;
+    color: var(--bright);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap);
 }
 
 .box-option.is-selected {
@@ -524,13 +507,126 @@ textarea {
     pointer-events: none;
 }
 
+.top-tab {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 232px;
+    height: 92px;
+    border-style: solid;
+    border-width: 0 16px;
+    border-image: url('assets/ui/terminal-tab.png') 0 4 0 4 fill / 0 16px 0 16px stretch;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.power {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 0;
+    background: url('assets/ui/power.png') center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+.power:active {
+    background-image: url('assets/ui/power-press.png')
+}
+
+.speaker {
+    position: absolute;
+    bottom: 18px;
+    width: 48px;
+    height: 48px;
+    background: url('assets/ui/speaker.png') center / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.s1 {left: 44px;}
+.s2{left: 100px;}
+.s3{right:100px;}
+.s4{right: 44px;}
+
+.os-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px var(--pad);
+    background: #F9FEFF;
+    color: var(--ink);
+    font-size: var(--base);
+    line-height: 1.4;
+}
+
+.os-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 42px;
+    padding: 0 var(--pad);
+    background: #454B87;
+}
+
+.os-tab {
+    height: 38px;
+    padding: 0 6px 2px;
+    border-style: solid;
+    border-width: 16px 14px 0 14px;
+    border-image: url('assets/ui/tab.png') 8 7 0 7 fill / 16px 14px 0 14px stretch;
+    background: none;
+    image-rendering: pixelated;
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: var(--small);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.os-tab:hover {
+    border-image-source: url("assets/ui/tab-hover.png");
+}
+
+.os-page {
+    background: #BFD6F2;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    padding: 14px;
+}
+
+.box-option.is-locked .vote-btn {
+    display: none;
+}
+
+.vote-btn {
+    flex-shrink: 0;
+    padding: 0 6px;
+    border-style: solid;
+    border-width: 10px;
+    border-image: url('assets/ui/button.png') 5 fill / 10px stretch;
+    background: none;
+    image-rendering: pixelated;
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: var(--small);
+    line-height: 1.1;
+    cursor: pointer;
+}
+
+.vote-btn:active {
+    border-image-source: url("assets/ui/button-press.png");
+}
+
 /*responsiveness*/
 @media (max-width: 520px), (max-height: 640px) {
     .hud {
         padding: 14px;
         gap: 22px;
-    }
-    .panel-input {
-        height: 110px;
     }
 }
