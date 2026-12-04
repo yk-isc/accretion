@@ -1,7 +1,7 @@
 'use strict';
 
 const config = {
-    launchDate: '2026-11-29',
+    launchDate: '2026-12-03',
     timeZone: 'America/New_York',
     typeSpeedMs: 22,
     linePauseMs: 320,
@@ -10,7 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 3, // each day pretends its next day real time
+    dayOffset: 2, // each day pretends its next day real time
     fakeCrowd: false // adds pretend votes for testing
 }
 
@@ -31,8 +31,8 @@ const choices = [
         id: 'first-world',
         question: 'Give your star its first world:',
         options: [
-            { label: 'A world of oceans', recap: 'A world of oceans orbits the star.', effect: {planet: {id:'home', star:'main', name:'Maelstrom', orbit: 240, sprite: 'maelstrom', civ: 'Filled with sirens who live for the currents.'}}},
-            { label: 'A world of grass', recap: 'A suitable terrestrial world orbits the star.', effect: {planet: {id:'home', star:'main', name:'Erin', orbit: 240, sprite: 'erin', civ: 'Filled with farmers who love nature.'}}}
+            { label: 'A world of oceans', recap: 'A world of oceans orbits the star.', effect: {planet: {id:'home', star:'main', name:'Maelstrom', orbit: 240, sprite: 'maelstrom', civ: 'Filled with sirens who live for the currents. Previewing scene.'}}},
+            { label: 'A world of grass', recap: 'A suitable terrestrial world orbits the star.', effect: {planet: {id:'home', star:'main', name:'Erin', orbit: 240, sprite: 'erin', civ: 'Filled with farmers who love nature. Previewing scene.'}}}
         ]
     },
     {

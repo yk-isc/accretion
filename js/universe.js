@@ -5,10 +5,16 @@ const size = { star: 384, planet: 96};
 
 const space = document.getElementById('space');
 const hint = document.getElementById('hint');
-const planetPanel = document.getElementById('planet-panel');
 
 const spriteFolder = {star: 'assets/stars/', planet: 'assets/planets/'};
 const spriteFrames = 25;
+
+const pageTerminal = document.getElementById('page-terminal');
+const pageCiv = document.getElementById('page-civ');
+const viewName = document.getElementById('view-name');
+const civText = document.getElementById('civ-text');
+const civTab = document.getElementById('civ-tab');
+const powerBtn = document.getElementById('power-btn');
 
 function makeSprite(className, thing, pixels) {
     const node = el('div', className);
@@ -93,29 +99,64 @@ function orbitLoop(time) {
     requestAnimationFrame(orbitLoop);
 }
 
-function openPlanet(planet) {
-    document.getElementById('planet-name').textContent = planet.name;
-    document.getElementById('planet-civ').textContent = planet.civ;
-    planetPanel.classList.remove('is-hidden');
-    currentPlanet = planet;
+const sceneTile = { width: 128, height: 64};
+const sceneScale = 4;
+const scenes = {
+    erin: {
+        layers: [
+            {name: 'sky', y: -8},
+            {name: 'clouds', y: -8},
+            {name: 'mountains', y: 8},
+            {name: 'ground', y: 8},
+            {name: 'walkway', y: 8}
+        ]
+    }
+};
+
+function drawScene(planet) {
+    const holder = document.getElementById('civilization');
+    holder.innerHTML = '';
+    const scene = scenes[planet.sprite];
+    if (!scene) return;
+
+    const frame = el('div', 'scene');
+    frame.style.width = (sceneTile.width * sceneScale) + 'px';
+    frame.style.height = (sceneTile.height * sceneScale) + 'px';
+    for (const layer of scene.layers) {
+        const node = el('div', 'scene-layer');
+        node.style.top = (layer.y || 0) * sceneScale + 'px';
+        node.style.bottom = -(layer.y || 0) * sceneScale + 'px';
+        node.style.backgroundImage = 'url(assets/scenes/' + planet.sprite + '/' + layer.name + '.png)';
+        frame.appendChild(node);
+    }
+    holder.appendChild(frame);
 }
 
-const planetEnter = document.getElementById('planet-enter');
-const viewName = document.getElementById('view-name');
-const planetView = document.getElementById('planet-view');
-const planetExit = document.getElementById('planet-exit');
-const planetClose = document.getElementById('planet-close');
 
-planetEnter.addEventListener('click', () => {
-    viewName.textContent = currentPlanet.name;
-    planetView.classList.remove('is-hidden');
+function showTab(name) {
+    for (const tab of document.querySelectorAll('.os-tab')) tab.classList.toggle('is-active', tab.dataset.tab === name);
+    pageTerminal.classList.toggle('is-hidden', name !== 'terminal');
+    pageCiv.classList.toggle('is-hidden', name !== 'civ');
+}
+
+function openPlanet(planet) {
+    currentPlanet = planet;
+    viewName.textContent = planet.name;
+    civText.textContent = planet.civ;
+    drawScene(planet);
+    civTab.classList.remove('is-hidden');
+    openTerminal();
+    showTab('civ');
+}
+
+for (const tab of document.querySelectorAll('.os-tab')) {
+    tab.addEventListener('click', () => showTab(tab.dataset.tab));
+}
+
+powerBtn.addEventListener('click', () => {
+    civTab.classList.add('is-hidden');
+    showTab('terminal');
 });
-
-planetExit.addEventListener('click', () => {
-    planetView.classList.add('is-hidden');
-})
-
-planetClose.addEventListener('click', () => planetPanel.classList.add('is-hidden'));
 
 //scroll thru drag
 let panDrag = null;

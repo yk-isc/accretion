@@ -187,28 +187,6 @@ p {
     background-image: url('assets/ui/go-button-press.png');
 }
 
-#planet-view {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-}
-
-.view-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 12px;
-    padding: 0 var(--pad);
-    font-size: var(--large);
-}
-
-#civilization {
-    flex: 1;
-}
-
 #hint {
     color: var(--bg-2);
     font-size: var(--large);
@@ -256,7 +234,8 @@ img.app-iconart {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(1040px, 96vw);
+    --px: 4px;
+    width: min(1200px, 96vw);
     height: min(700px, 94vh);
     z-index: 10;
     cursor: grab;
@@ -296,8 +275,7 @@ img.app-iconart {
 }
 
 .panel,
-.planet-header,
-.view-bar {
+.planet-header{
     border-style: solid;
     border-width: 8px;
     border-image: url('assets/ui/dark-bg.png') 4 fill / 8px stretch;
@@ -541,18 +519,18 @@ img.app-iconart {
 
 .speaker {
     position: absolute;
-    bottom: 18px;
-    width: 48px;
-    height: 48px;
+    bottom: 16px;
+    width: 64px;
+    height: 64px;
     background: url('assets/ui/speaker.png') center / 100% 100% no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
 }
 
 .s1 {left: 44px;}
-.s2{left: 100px;}
-.s3{right:100px;}
-.s4{right: 44px;}
+.s2{left: 116px;}
+.s3{right: 44px;}
+.s4{right: 116px;}
 
 .os-bar {
     display: flex;
@@ -567,17 +545,20 @@ img.app-iconart {
 .os-tabs {
     display: flex;
     align-items: flex-end;
-    gap: 6px;
-    height: 42px;
-    padding: 0 var(--pad);
+    gap: calc(var(--px) * 2);
+    height: calc(var(--px)*12);
+    padding: 0 calc(var(--px)*4);
     background: #454B87;
 }
 
 .os-tab {
-    height: 38px;
-    padding: 0 6px 2px;
+    height: calc(var(--px)*14);
+    margin-top: calc(var(--px)*-3);
+    padding: 0 0 var(--px);
     border-style: solid;
-    border-width: 16px 14px 0 14px;
+    padding: 0 4px 2px;
+    border-style: solid;
+    border-width: calc(var(--px)*8) calc(var(--px)*7) 0;
     border-image: url('assets/ui/tab.png') 8 7 0 7 fill / 16px 14px 0 14px stretch;
     background: none;
     image-rendering: pixelated;
@@ -588,8 +569,13 @@ img.app-iconart {
     cursor: pointer;
 }
 
+.os-tab:not(.is-active) {
+    filter: brightness(0.7);
+}
+
 .os-tab:hover {
     border-image-source: url("assets/ui/tab-hover.png");
+    filter: none;
 }
 
 .os-page {
@@ -626,6 +612,77 @@ img.app-iconart {
 .is-animated {
     background-repeat: no-repeat;
     animation: sprite-loop 3s steps(25) infinite;
+}
+
+#page-civ {
+    align-items: stretch;
+    gap: calc(var(--px) *4);
+    padding: calc(var(--px) *4);
+}
+
+#civilization {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+}
+
+.civ-side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--px) *4);
+    height: calc(var(--px)*72);
+}
+
+.view-bar,
+.view-info {
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: calc(var(--px)*4);
+    border-image: url('assets/ui/dark-bg.png') 4 fill / calc(var(--px)*4) stretch;
+    image-rendering: pixelated;
+    color: var(--bright);
+}
+
+.view-bar {
+    display: flex;
+    align-items: center;
+    height: calc(var(--px)*20);
+    padding: 0 calc(var(--px)*4);
+    font-size: var(--large);
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+.view-info {
+    flex: 1;
+    padding: calc(var(--px)*3) calc(var(--px)*4);
+    overflow-y: auto;
+    line-height: 1.6;
+}
+
+.view-info p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.scene {
+    position: relative;
+    overflow: hidden;
+    box-sizing: content-box;
+    border-style: solid;
+    border-width: calc(var(--px)*4);
+    border-image: url('assets/ui/dark-bg.png') 4 / calc(var(--px)*4) stretch;
+    image-rendering: pixelated;
+}
+
+.scene-layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
 }
 
 @keyframes sprite-loop {

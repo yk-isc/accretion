@@ -19,28 +19,6 @@
              <span class="app-iconlabel">EPI</span>
         </button>
 
-        <section id="planet-panel" class="info is-hidden">
-            <div class="hud">
-                <header class="planet-header">
-                    <span id="planet-name"></span>
-                </header>
-                <section class="panel" data-label="civilization">
-                    <p id="planet-civ"></p>
-                </section>
-                <button id="planet-enter" class="go" type="button"></button>
-            </div>
-            <button id="planet-close" class="close" type="button">X</button>
-        </section>
-
-        <!--inside of planet-->
-        <section id="planet-view" class="is-hidden">
-            <header class="view-bar">
-                <span id="view-name"></span>
-                <button id="planet-exit" class="button" type="button">EXIT</button>
-            </header>
-            <div id="civilization"></div>
-        </section>
-
         <div id="terminal-win" class="window is-hidden" role="dialog">
             <div class="hud">
                 <header class="os-bar">
@@ -48,12 +26,20 @@
                     <span id="day-num">Day: 0</span>
                 </header>
                 <nav class="os-tabs">
-                    <button class="os-tab" type="button">Terminal</button>
+                    <button class="os-tab is-active" data-tab="terminal" type="button">Terminal</button>
+                    <button id="civ-tab" class="os-tab is-hidden" data-tab="civ" type="button">Civilization</button>
                 </nav>
-                <div class="os-page">
+                <div id="page-terminal" class="os-page">
                     <section class="panel panel-main">
                         <div id="terminal"></div>
                     </section>
+                </div>
+                <div id="page-civ" class="os-page is-hidden">
+                    <div id="civilization"></div>
+                    <div class="civ-side">
+                        <header class="view-bar"><span id="view-name"></span></header>
+                        <section class="view-info"><p id="civ-text"></p></section>
+                    </div>
                 </div>
             </div>
             <div class="top-tab"></div>
