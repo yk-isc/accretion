@@ -215,12 +215,13 @@ img.app-iconart {
     border: 0;
     background: none;
     box-shadow: none;
+    will-change: transform;
+    transition: transform 0.2s ease-in-out;
 }
 
 .app-icon:hover .app-iconart,
 .app-icon:focus-visible .app-iconart {
-    background: var(--line);
-    color: var(--bg);
+    transform: scale(1.1);
 }
 
 .app-icon:focus-visible {

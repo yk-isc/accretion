@@ -2,7 +2,7 @@
 
 const config = {
     launchDate: '2026-12-03',
-    timeZone: 'America/New_York',
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York', // fallback for browsers that dont support it
     typeSpeedMs: 22,
     linePauseMs: 320,
     recapLimit: 5,
@@ -10,7 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 2, // each day pretends its next day real time
+    dayOffset: 0, // each day pretends its next day real time
     fakeCrowd: false // adds pretend votes for testing
 }
 
@@ -64,7 +64,7 @@ const text = {
     submitted: 'Vote submitted: ',
     yesterdayHeader: "Yesterday's decision:",
     tie: 'The vote was tied, so I chose at random.',
-    returnLater: 'Return after 12:00 AM EST.',
+    returnLater: 'Return after midnight.',
     noChoice: 'The world is doing fine today.'
 };
 
@@ -78,11 +78,11 @@ function todayKey() {
 }
 
 function dayNumber(dayKey) {
-    return Math.round((Date.parse(dayKey + 'T00:00:00Z') - Date.parse(config.launchDate + 'T00:00:00Z')) / dayMS);
+    return Math.round((Date.parse(dayKey + 'T00:00:00Z') - Date.parse(save.startDate + 'T00:00:00Z')) / dayMS);
 }
 
 function dayNumberKey(i) {
-    return new Date(Date.parse(config.launchDate + 'T00:00:00Z') + i * dayMS).toISOString().slice(0, 10);
+    return new Date(Date.parse(save.startDate + 'T00:00:00Z') + i * dayMS).toISOString().slice(0, 10);
 }
 
 function getPast(todayNumber) {
@@ -118,7 +118,7 @@ function freshSave() {
     return {
         met: false,
         votes: {},
-        tallies: {}
+        startDate: null
     };
 }
 
@@ -138,31 +138,20 @@ function writeSave() {
 }
 
 const save = loadSave();
-// wiping test data => localStorage.clear() in console
+if (!save.startDate) {
+    save.startDate = todayKey();
+    writeSave(); // made it local for players just to make it easier to run compared to global
+}
 
 function getResults(dayKey) {
     const i = dayNumber(dayKey);
-    if (i < 0) return null;
+    const pick = save.votes[dayKey];
+    if (i < 0 || !pick) return null;
 
-    const t = save.tallies[dayKey] || {};
-    let a = t[1] || 0;
-    let b = t[2] || 0;
-
-    if (dev.fakeCrowd) {
-        a += Math.floor(seeded(i * 2 + 1) *100) + 10;
-        b += Math.floor(seeded(i * 2 + 2) * 100) + 10;
-    }
-
-    const total = a + b;
-    if (total === 0) return null; //nobody voted that day
-
-    const pctA = Math.round((a / total) * 100);
-    const tied = a === b;
-    // on tie EPI will pick at random.
-    const winner = tied ? (seeded(i + 99) < 0.5 ? 0 : 1) : (a > b ? 0 : 1);
-
-    return { counts: [a, b], percents: [pctA, 100 - pctA], total: total, tied: tied, winner: winner};
-}
+    const pct = 55 + Math.floor(seeded(i + 7) * 31);
+    const percents = pick === 1 ? [pct, 100 - pct] : [100 - pct, pct];
+    return { percents: percents, tied: false, winner: pick - 1 };
+};
 
 
 const win = document.getElementById('terminal-win');
@@ -325,8 +314,6 @@ async function submitVote(pick) {
 
     //remember vote
     save.votes[today] = pick;
-    save.tallies[today] = save.tallies[today] || {};
-    save.tallies[today][pick] = (save.tallies[today][pick] || 0) + 1;
     writeSave();
 
     //update panel
