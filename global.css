@@ -42,11 +42,6 @@
     src: url("assets/fonts/DepartureMono-Regular.woff2");
 }
 
-@font-face {
-    font-family: 'Tiny5';
-    src: url("assets/fonts/Tiny5Code-Regular.woff2")
-}
-
 * {
     box-sizing: border-box;
 }
@@ -138,59 +133,6 @@ p {
     border-radius: 50%;
 }
 
-.info {
-    position: fixed;
-    right: 28px;
-    bottom: 28px;
-    width: min(380px, 90vw);
-    z-index: 5;
-}
-
-.info .hud {
-    height: auto;
-    gap: 26px;
-}
-
-.info .panel {
-    padding: 14px var(--pad);
-}
-
-.info p {
-    margin: 0;
-}
-
-.button {
-    padding: 4px 16px;
-    background: var(--glow);
-    color: var(--bg);
-    border: 0;
-    font-family: var(--font-main);
-    font-size: var(--base);
-    cursor: pointer;
-}
-
-.button:hover,
-.button:focus-visible {
-    background: var(--white);
-    outline: none;
-}
-
-.go {
-    align-self: flex-end;
-    width: 64px;
-    height: 64px;
-    padding: 0;
-    background: url('assets/ui/go-button.png') center / 100% 100% no-repeat;
-    border: 0;
-    font-size: 0;
-    image-rendering: pixelated;
-    cursor: pointer;
-}
-
-.go:active {
-    background-image: url('assets/ui/go-button-press.png');
-}
-
 #hint {
     color: var(--bg-2);
     font-size: var(--large);
@@ -251,79 +193,26 @@ img.app-iconart {
     cursor: grabbing;
 }
 
-.window img {
-    pointer-events: none;
-}
-
-.window > .hud {
-    padding: 0;
-    gap: 0;
-    background: var(--bg);
-    background-clip: padding-box;
-    border-width: 92px 36px 92px 36px;
-    border-image: url('assets/ui/terminal-frame.png') 23 9 23 9 / 92px 36px 92px 36px stretch;
-}
-
 .hud {
     position: relative;
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 26px;
-    padding: 14px;
     background: var(--bg);
+    background-clip: padding-box;
     border-style: solid;
-    border-width: 15px 12px 12px 15px;
-    border-image: url("assets/ui/nine-path.png") 5 4 4 5 fill / 15px 12px 12px 15px stretch;
+    border-width: calc(var(--px) *23) calc(var(--px) *9);
+    border-image: url('assets/ui/terminal-frame.png') 23 9 23 9 / calc(var(--px) *23) calc(var(--px) *9) stretch;
     image-rendering: pixelated;
     touch-action: none;
 }
 
-.panel,
-.planet-header{
+.panel{
     border-style: solid;
     border-width: 8px;
     border-image: url('assets/ui/dark-bg.png') 4 fill / 8px stretch;
     image-rendering: pixelated;
     color: var(--bright);
-}
-
-.planet-header {
-    padding: 0 var(--pad);
-    font-size: var(--large);
-    letter-spacing: 2px;
-}
-
-
-
-.close {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    background: url('assets/ui/close-btn.png') center / 100% 100% no-repeat;
-    border: 0;
-    font-size: 0;
-    image-rendering: pixelated;
-    cursor: pointer;
-}
-
-.window > .close,
-.info > .close {
-    position: absolute;
-    top: -22px;
-    right: -22px;
-    z-index: 2;
-    width: 64px;
-    height: 64px;
-}
-
-.close:active {
-    background-image: url('assets/ui/close-btn-active.png');
-}
-
-.close:focus-visible {
-    outline: 2px solid var(--glow);
-    outline-offset: 2px;
 }
 
 .panel {
@@ -332,32 +221,6 @@ img.app-iconart {
     cursor: auto;
     user-select: text;
     touch-action: auto;
-}
-
-.panel::before {
-    content: attr(data-label);
-    position: absolute;
-    top: -34px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0 6px 2px;
-    border-style: solid;
-    border-width: 16px 14px 0 14px;
-    border-image: url("assets/ui/tab.png") 8 7 0 7 fill / 16px 14px 0 14px stretch;
-    image-rendering: pixelated;
-    color: var(--ink);
-    font-size: var(--small);
-    line-height: 1;
-    white-space: nowrap;
-    pointer-events: none;
-}
-
-.panel:hover::before {
-    border-image-source: url("assets/ui/tab-hover.png")
-}
-
-.panel:not([data-label])::before {
-    display: none;
 }
 
 .panel-main {
@@ -473,10 +336,6 @@ img.app-iconart {
     transition: width 0.9s steps(12, end);
 }
 
-.result-row.is-winner .bar-fill {
-    filter: none;
-}
-
 .bar-knob {
     position: absolute;
     left: 0;
@@ -532,10 +391,10 @@ img.app-iconart {
     pointer-events: none;
 }
 
-.s1 {left: 44px;}
-.s2{left: 116px;}
-.s3{right: 44px;}
-.s4{right: 116px;}
+.s1 {left: calc(var(--px) * 11);}
+.s2{left: calc(var(--px) * 29);}
+.s3{right: calc(var(--px) * 11);}
+.s4{right: calc(var(--px) * 29);}
 
 .os-bar {
     display: flex;
@@ -557,14 +416,12 @@ img.app-iconart {
 }
 
 .os-tab {
-    height: calc(var(--px)*14);
+    height: calc(var(--px)*12);
     margin-top: calc(var(--px)*-3);
     padding: 0 0 var(--px);
     border-style: solid;
-    padding: 0 4px 2px;
-    border-style: solid;
     border-width: calc(var(--px)*8) calc(var(--px)*7) 0;
-    border-image: url('assets/ui/tab.png') 8 7 0 7 fill / 16px 14px 0 14px stretch;
+    border-image: url('assets/ui/tab.png') 8 7 0 7 fill / calc(var(--px)*8) calc(var(--px)*7) 0 calc(var(--px)*7) stretch;
     background: none;
     image-rendering: pixelated;
     color: var(--ink);
@@ -676,6 +533,8 @@ img.app-iconart {
     position: relative;
     overflow: hidden;
     box-sizing: content-box;
+    width: calc(var(--px)*128);
+    height: calc(var(--px)*64);
     border-style: solid;
     border-width: calc(var(--px)*4);
     border-image: url('assets/ui/dark-bg.png') 4 / calc(var(--px)*4) stretch;
@@ -685,6 +544,8 @@ img.app-iconart {
 .scene-layer {
     position: absolute;
     inset: 0;
+    top: calc(var(--px) * var(--y, 0));
+    bottom: calc(var(--px) * var(--y, 0) * -1);
     background-repeat: no-repeat;
     background-size: 100% 100%;
     image-rendering: pixelated;
@@ -695,10 +556,31 @@ img.app-iconart {
     to {background-position-x: var(--end);}
 }
 
-/*responsiveness*/
-@media (max-width: 520px), (max-height: 640px) {
-    .hud {
-        padding: 14px;
-        gap: 22px;
+@media (max-width: 1024px), (max-height: 640px) {
+    .window {
+        --px: 3px;
+    }
+}
+
+@media (max-width: 768px), (max-height: 480px) {
+    .window {
+        --px: 2px;
+    }
+}
+
+@media (max-width: 768px) {
+    #page-civ {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .civ-side {
+        flex: none;
+        width: calc(var(--px)*136);
+        height: auto;
+    }
+
+    .view-info {
+        flex: none;
     }
 }
