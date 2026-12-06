@@ -10,8 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 0, // each day pretends its next day real time
-    fakeCrowd: false // adds pretend votes for testing
+    dayOffset: 2 // adds a number of days to current day for test
 }
 
 //if making a chain requiring one choice, use requires: {'id': 'choice number'}

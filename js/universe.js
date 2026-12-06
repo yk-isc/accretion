@@ -62,6 +62,7 @@ function drawUniverse() {
     buildWorld();
     worldEl.innerHTML = '';
     hint.classList.toggle('is-hidden', stars.length > 0);
+    space.classList.toggle('has-world', stars.length > 0);
 
     for (const star of stars) {
         const node = makeSprite('star', star, size.star);
@@ -174,6 +175,7 @@ function centerOnStar() {
 }
 
 space.addEventListener('pointerdown', e => {
+    if (stars.length === 0) return;
     panDrag = { x: e.clientX, y: e.clientY, panX: panX, panY: panY};
     moved = false;
 });
