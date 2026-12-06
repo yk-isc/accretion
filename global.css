@@ -35,6 +35,7 @@
     --gap: 12px;
     --cursor-w: 10px;
     --node: 8px;
+    --px: 4px;
 }
 
 @font-face {
@@ -157,7 +158,7 @@ p {
 }
 
 img.app-iconart {
-    height: 64px;
+    height: calc(var(--px) * 16);
     border: 0;
     background: none;
     box-shadow: none;
@@ -181,7 +182,6 @@ img.app-iconart {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    --px: 4px;
     width: min(1200px, 96vw);
     height: min(700px, 94vh);
     z-index: 10;
@@ -354,8 +354,8 @@ img.app-iconart {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 232px;
-    height: 92px;
+    width: calc(var(--px) *58);
+    height: calc(var(--px) *23);
     border-style: solid;
     border-width: 0 16px;
     border-image: url('assets/ui/terminal-tab.png') 0 4 0 4 fill / 0 16px 0 16px stretch;
@@ -365,11 +365,11 @@ img.app-iconart {
 
 .power {
     position: absolute;
-    top: 12px;
+    top: calc(var(--px) * 3);
     left: 50%;
     transform: translateX(-50%);
-    width: 64px;
-    height: 64px;
+    width: calc(var(--px) * 16);
+    height: calc(var(--px) * 16);
     padding: 0;
     border: 0;
     background: url('assets/ui/power.png') center / 100% 100% no-repeat;
@@ -383,9 +383,9 @@ img.app-iconart {
 
 .speaker {
     position: absolute;
-    bottom: 16px;
-    width: 64px;
-    height: 64px;
+    bottom: calc(var(--px) * 4);
+    width: calc(var(--px) * 16);
+    height: calc(var(--px) * 16);
     background: url('assets/ui/speaker.png') center / 100% 100% no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
@@ -416,8 +416,8 @@ img.app-iconart {
 }
 
 .os-tab {
-    height: calc(var(--px)*12);
-    margin-top: calc(var(--px)*-3);
+    height: calc(var(--px)*16);
+    margin-top: calc(var(--px)*-4);
     padding: 0 0 var(--px);
     border-style: solid;
     border-width: calc(var(--px)*8) calc(var(--px)*7) 0;
@@ -426,7 +426,7 @@ img.app-iconart {
     image-rendering: pixelated;
     color: var(--ink);
     font-family: var(--font-main);
-    font-size: var(--small);
+    font-size: calc(var(--px)*4.5);
     line-height: 1;
     cursor: pointer;
 }
@@ -557,13 +557,13 @@ img.app-iconart {
 }
 
 @media (max-width: 1024px), (max-height: 640px) {
-    .window {
+    .root {
         --px: 3px;
     }
 }
 
 @media (max-width: 768px), (max-height: 480px) {
-    .window {
+    .root {
         --px: 2px;
     }
 }

@@ -10,7 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 2 // adds a number of days to current day for test
+    dayOffset: 0 // adds a number of days to current day for test
 }
 
 //if making a chain requiring one choice, use requires: {'id': 'choice number'}
