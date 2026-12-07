@@ -357,8 +357,8 @@ img.app-iconart {
     width: calc(var(--px) *58);
     height: calc(var(--px) *23);
     border-style: solid;
-    border-width: 0 16px;
-    border-image: url('assets/ui/terminal-tab.png') 0 4 0 4 fill / 0 16px 0 16px stretch;
+    border-width: 0 calc(var(--px) * 4);
+    border-image: url('assets/ui/terminal-tab.png') 0 4 0 4 fill / 0 calc(var(--px) * 4) 0 calc(var(--px) * 4) stretch;
     image-rendering: pixelated;
     pointer-events: none;
 }
@@ -557,18 +557,29 @@ img.app-iconart {
 }
 
 @media (max-width: 1024px), (max-height: 640px) {
-    .root {
+    :root {
         --px: 3px;
     }
 }
 
 @media (max-width: 768px), (max-height: 480px) {
-    .root {
+    :root {
         --px: 2px;
     }
 }
 
 @media (max-width: 768px) {
+    :root {
+        --base: 16px;
+        --small: 14px;
+        --large: 20px;
+        --pad: 8px;
+    }
+
+    .scroll-track {
+        display: none;
+    }
+
     #page-civ {
         flex-direction: column;
         align-items: center;

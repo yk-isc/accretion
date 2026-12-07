@@ -10,7 +10,7 @@ function addScrollbar(box) {
         const max = box.scrollHeight - box.clientHeight;
         const room = track.offsetHeight - knob.offsetHeight;
         track.style.visibility = max > 0 ? 'visible' : 'hidden';
-        knob.style.top = (max < 0 ? box.scrollTop / max * room - 8 : 0) + 'px';
+        knob.style.top = (max > 0 ? box.scrollTop / max * room - 8 : 0) + 'px';
     }
 
     box.addEventListener('scroll', update);
@@ -30,3 +30,5 @@ function addScrollbar(box) {
     knob.addEventListener('pointerup', () => {grab = null;});
     update();
 }
+
+addScrollbar(out);
