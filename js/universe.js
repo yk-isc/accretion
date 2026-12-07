@@ -9,8 +9,6 @@ const hint = document.getElementById('hint');
 const spriteFolder = {star: 'assets/stars/', planet: 'assets/planets/'};
 const spriteFrames = 25;
 
-const pageTerminal = document.getElementById('page-terminal');
-const pageCiv = document.getElementById('page-civ');
 const viewName = document.getElementById('view-name');
 const civText = document.getElementById('civ-text');
 const civTab = document.getElementById('civ-tab');
@@ -50,12 +48,15 @@ let currentPlanet = null;
 function buildWorld() {
     stars = [];
     planets = [];
-    for (const entry of getPast(dayNumber(todayKey()))) {
+    const today = dayNumber(todayKey());
+    const past = getPast(today);
+    for (const entry of past) {
         const effect = entry.choice.options[entry.winner].effect;
         if (!effect) continue;
         if (effect.star) stars.push(effect.star);
-        if (effect.planet) planets.push(Object.assign({}, effect.planet));
+        if (effect.planet) planets.push(Object.assign({day: entry.day + 1}, effect.planet));
     }
+    buildGods(past, planets, today);
 }
 
 function drawUniverse() {
@@ -87,6 +88,7 @@ function drawUniverse() {
         planet.star = star;
     }
     centerOnStar();
+    drawGods();
 }
 
 function orbitLoop(time) {
@@ -135,15 +137,17 @@ function drawScene(planet) {
 
 
 function showTab(name) {
-    for (const tab of document.querySelectorAll('.os-tab')) tab.classList.toggle('is-active', tab.dataset.tab === name);
-    pageTerminal.classList.toggle('is-hidden', name !== 'terminal');
-    pageCiv.classList.toggle('is-hidden', name !== 'civ');
+    for (const tab of document.querySelectorAll('.os-tab')) {
+        tab.classList.toggle('is-active', tab.dataset.tab === name);
+        document.getElementById('page-' + tab.dataset.tab).classList.toggle('is-hidden', tab.dataset.tab !== name);
+    }
 }
 
 function openPlanet(planet) {
     currentPlanet = planet;
     viewName.textContent = planet.name;
-    civText.textContent = planet.civ;
+    const god = gods.find(g => g.planet === planet.id);
+    civText.textContent = planet.civ + (god ? '\n\nGod: ' + god.name + (god.alive ? '' : ' (fallen)') : '');
     drawScene(planet);
     civTab.classList.remove('is-hidden');
     openTerminal();

@@ -551,6 +551,48 @@ img.app-iconart {
     image-rendering: pixelated;
 }
 
+/*gods*/
+#page-gods {
+    gap: calc(var(--px) * 4);
+    padding: calc(var(--px) * 4);
+}
+
+.god-list {
+    flex: 0 0 calc(var(--px) * 50);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--px) * 3);
+    overflow-y: auto;
+}
+
+.god-list .vote-btn {
+    width: 100%;
+}
+
+.vote-btn.is-picked {
+    filter: brightness(0.7);
+}
+
+.god-side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--px) * 4);
+}
+
+.god-replies {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--px) * 2);
+    margin: calc(var(--px) * 3) 0;
+}
+
+.god-status {
+    color: var(--light);
+}
+
 @keyframes sprite-loop {
     from {background-position-x: 0; }
     to {background-position-x: var(--end);}
@@ -589,6 +631,20 @@ img.app-iconart {
         flex: none;
         width: calc(var(--px)*136);
         height: auto;
+    }
+
+    #page-gods {
+        flex-direction: column;
+    }
+
+    .god-list {
+        flex: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .god-list .vote-btn {
+        width: auto;
     }
 
     .view-info {

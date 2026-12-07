@@ -29,6 +29,7 @@
                 <nav class="os-tabs">
                     <button class="os-tab is-active" data-tab="terminal" type="button">Terminal</button>
                     <button id="civ-tab" class="os-tab is-hidden" data-tab="civ" type="button">Civilization</button>
+                    <button id="gods-tab" class="os-tab is-hidden" data-tab="gods" type="button">Gods</button>
                 </nav>
                 <div id="page-terminal" class="os-page">
                     <section class="panel panel-main">
@@ -42,6 +43,17 @@
                         <section class="view-info"><p id="civ-text"></p></section>
                     </div>
                 </div>
+                <div id="page-gods" class="os-page is-hidden">
+                    <div id="god-list" class="god-list"></div>
+                    <div class="god-side">
+                        <header class="view-bar"><span id="god-name"></span></header>
+                        <section class="view-info">
+                            <p id="god-line"></p>
+                            <div id="god-replies" class="god-replies"></div>
+                            <p id="god-status" class="god-status"></p>
+                        </section>                        
+                    </div>
+                </div>
             </div>
             <div class="top-tab"></div>
             <button id="power-btn" class="power" type="button"></button>
@@ -49,7 +61,9 @@
             <div class="speaker s3"></div><div class="speaker s4"></div>
         </div>
     </main>
+    <script src="js/story.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/gods.js"></script>
     <script src="js/universe.js"></script>
     <script src="js/ui.js"></script>
 </body>

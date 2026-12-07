@@ -10,39 +10,9 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 0 // adds a number of days to current day for test
+    dayOffset: 0, // adds a number of days to current day
+    autoVote: false // earlier day counts as voted
 }
-
-//if making a chain requiring one choice, use requires: {'id': 'choice number'}
-//effect is what the choice would add to the universe
-// star: { id, x, y, color }
-//planet: { id, star, name, orbit, color, civ} orbits star with that id
-const choices = [
-    {
-        id: 'first-star',
-        question: 'Which star will be planted first?',
-        options: [
-            { label: 'A yellow star', recap: 'A steady yellow star was planted.', effect: { star: { id: 'main', name: 'Helios-I', x: 1500, y: 1000, sprite: 'helios-I'}}},
-            { label: 'A blue star', recap: 'A strange blue star was planted.', effect: { star: { id: 'main', name: 'Alberion', x: 1500, y: 1000, sprite: 'alberion'}}}, // make it so that this one turns into a monster
-        ]
-    },
-    {
-        id: 'first-world',
-        question: 'Give your star its first world:',
-        options: [
-            { label: 'A world of oceans', recap: 'A world of oceans orbits the star.', effect: {planet: {id:'home', star:'main', name:'Maelstrom', orbit: 240, sprite: 'maelstrom', civ: 'Filled with sirens who live for the currents. Previewing scene.'}}},
-            { label: 'A world of grass', recap: 'A suitable terrestrial world orbits the star.', effect: {planet: {id:'home', star:'main', name:'Erin', orbit: 240, sprite: 'erin', civ: 'Filled with farmers who love nature. Previewing scene.'}}}
-        ]
-    },
-    {
-        id: 'storm',
-        question: 'A storm gathers over the world. Should I calm it?',
-        options: [
-            { label: 'Calm it', recap: 'The storm was calmed and no damage was done.'},
-            { label: 'Let it rage', recap: 'The storm was left to rage.'}
-        ]
-    }
-];
 
 const text = {
     intro: [
@@ -102,7 +72,7 @@ function pickChoice(past) {
 function requirementsMet(choice, past) {
     for (const id in choice.requires) {
         const old = past.find(entry => entry.choice.id === id);
-        if (!old || old.winner + 1 !== choice.requires[id]) return false;
+        if (!old || (wanted !== 'any' && old.winner + 1 !== wanted)) return false;
     }
     return true;
 }
@@ -144,7 +114,7 @@ if (!save.startDate) {
 
 function getResults(dayKey) {
     const i = dayNumber(dayKey);
-    const pick = save.votes[dayKey];
+    const pick = save.votes[dayKey] || (dev.autoVote ? 1 + Math.floor(seeded(i * 5 + 3) * 2) : 0);
     if (i < 0 || !pick) return null;
 
     const pct = 55 + Math.floor(seeded(i + 7) * 31);
@@ -270,12 +240,13 @@ async function showYesterday() {
 }
 
 async function runSession() {
-    const today = todayKey();
-    dayEl.textContent = 'Day: ' + dayNumber(today);
-    past = getPast(dayNumber(today));
+    const day = dayNumber(today);
+    dayEl.textContent = 'Day: ' + day;
+    past = getPast(day);
     currentChoice = pickChoice(past);
 
     await playDialogue();
+    await sayAll(godNews(day));
 
     if (!currentChoice) {
         await showYesterday();
