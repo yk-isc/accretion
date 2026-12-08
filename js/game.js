@@ -10,7 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 0, // adds a number of days to current day
+    dayOffset: 4, // adds a number of days to current day
     autoVote: false // earlier day counts as voted
 }
 
@@ -72,6 +72,7 @@ function pickChoice(past) {
 function requirementsMet(choice, past) {
     for (const id in choice.requires) {
         const old = past.find(entry => entry.choice.id === id);
+        const wanted = choice.requires[id];
         if (!old || (wanted !== 'any' && old.winner + 1 !== wanted)) return false;
     }
     return true;
@@ -240,6 +241,7 @@ async function showYesterday() {
 }
 
 async function runSession() {
+    const today = todayKey();
     const day = dayNumber(today);
     dayEl.textContent = 'Day: ' + day;
     past = getPast(day);
