@@ -1,12 +1,19 @@
 'use strict';
 
-function makeTalk(hello, about, people, war) {
+function makeTalk(hello, about, people, war, asks) {
+    hello = hello || '...';
+    about = about || '...';
+    people = people || '...';
+    war = war || hello;
+    asks = asks || ['Who are you?', 'And your people?'];
+
+    const replies = [{label: asks[0], next: 'about'}, {label: asks[1], next: 'people'}];
     return {
-        start: { line: hello, replies: [{label: 'Who are you?', next: 'about'}, {label: 'And your people?', next: 'people'},]},
-        war: { line: war, replies: [{label: 'Who are you?', next: 'about'}, {label: 'And your people?', next: 'people'},]},
-        about: {line: about, replies: [{label: 'I see.', next: null}]},
+        start: {line: hello, replies: replies},
+        war: {line: war, replies: replies},
+        about: {line: about, replies: [{ label: 'I see.', next: null}]},
         people: {line: people, replies: [{label: 'I see.', next: null}]}
-    };
+    }
 }
 
 function warChoice(id, question, homeRecap, voidRecap) {
@@ -94,11 +101,18 @@ const choices = [
     requires: {'first-world': 'any'},
     options: [
         {label: 'Let it be', recap: 'An all-devouring god was allowed to stay in your world, one who I will call Xul.', effect: {god: {id: 'void', name: 'Xul', power: 10, talk: makeTalk(
+            '...Be careful, Architect.',
+            'I am Nothing.',
+            'I may end up eating this world.',
             '...',
-            '...Be careful, Architect.'
+            ['What are you?', 'What do you want?']
         )}}},
         {label: 'Drive it away', recap: 'You tried to send the visitor away, but it defied you. Xul.', effect: {god: {id: 'void', name: 'Xul', power: 12, talk: makeTalk(
-            '...I will not spare you, Architect.'
+            '...I will not spare you, Architect.',
+            'I am Nothing.',
+            'I want everything you created.',
+            'This world will be eaten.',
+            ['What are you?', 'What do you want?']
         )}}}
     ]
     },

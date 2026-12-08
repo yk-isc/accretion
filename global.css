@@ -590,7 +590,8 @@ img.app-iconart {
 }
 
 .god-status {
-    color: var(--light);
+    color: var(--bright);
+    opacity: 0.7;
 }
 
 @keyframes sprite-loop {
