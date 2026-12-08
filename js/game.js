@@ -10,7 +10,7 @@ const config = {
 }
 
 const dev = {
-    dayOffset: 4, // adds a number of days to current day
+    dayOffset: 0, // adds a number of days to current day
     autoVote: false // earlier day counts as voted
 }
 
