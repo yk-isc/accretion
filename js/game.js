@@ -6,7 +6,7 @@ const config = {
     typeSpeedMs: 22,
     linePauseMs: 320,
     recapLimit: 5,
-    storageKey: 'accretion-save-v1'
+    storageKey: 'accretion-save-v2'
 }
 
 const dev = {
@@ -34,16 +34,20 @@ const text = {
     yesterdayHeader: "Yesterday's decision:",
     tie: 'The vote was tied, so I chose at random.',
     returnLater: 'Return after midnight.',
-    noChoice: 'The world is doing fine today.'
+    noChoice: 'The world is doing fine today.',
+    missedDays: 'No vote was made.'
 };
 
 const dayMS = 86400000;
 
-function todayKey() {
-    const now = new Date(Date.now() + dev.dayOffset * dayMS);
+function dayKeyFor(time) {
     return new Intl.DateTimeFormat('en-CA', {
         timeZone: config.timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
-    }).format(now);
+    }).format(new Date(time));
+}
+
+function todayKey() {
+    return dayKeyFor(Date.now() + dev.dayOffset * dayMS);
 }
 
 function dayNumber(dayKey) {
@@ -88,6 +92,7 @@ function freshSave() {
     return {
         met: false,
         votes: {},
+        cast: {},
         startDate: null
     };
 }
@@ -110,8 +115,21 @@ function writeSave() {
 const save = loadSave();
 if (!save.startDate) {
     save.startDate = todayKey();
-    writeSave(); // made it local for players just to make it easier to run compared to global
 }
+
+if(dev.dayOffset === 0) {
+    const realToday = dayKeyFor(Date.now());
+    for (const key in save.votes) {
+        const castOn = save.cast[key];
+        const tooEarly = castOn ? castOn < key : key >= realToday;
+        if (tooEarly) {
+            delete save.votes[key];
+            delete save.cast[key];
+        }
+    }
+    if (save.startDate > realToday) save.startDate = realToday;
+}
+writeSave();
 
 function getResults(dayKey) {
     const i = dayNumber(dayKey);
@@ -250,6 +268,12 @@ async function runSession() {
     await playDialogue();
     await sayAll(godNews(day));
 
+    let missed = 0;
+    for (let i = 0; i < day; i++) {
+        if (!save.votes[dayNumberKey(i)]) missed++;
+    }
+    if (missed > 0 && currentChoice) await say(text.missedDays);
+
     if (!currentChoice) {
         await showYesterday();
         await say(text.noChoice);
@@ -286,6 +310,7 @@ async function submitVote(pick) {
 
     //remember vote
     save.votes[today] = pick;
+    save.cast[today] = dayKeyFor(Date.now());
     writeSave();
 
     //update panel
